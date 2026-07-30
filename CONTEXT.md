@@ -35,6 +35,22 @@ The mastery level concerned with adapting Pi through prompts, skills, themes, ex
 **Integrator**:
 The mastery level concerned with operating Pi through its programmatic interfaces and provider integrations.
 
+**Agent Builder**:
+The mastery level concerned with designing, implementing, constraining, observing, testing, and justifying Pi-based agents and bounded delegation.
+_Avoid_: Prompt author, skill author, default multi-agent orchestrator
+
+**Pi-based Agent**:
+An executable composition that owns a model session, prompt, tool set, state, authority boundary, and execution lifecycle through official Pi interfaces.
+_Avoid_: Prompt, skill, extension, workflow, generic agent label
+
+**Reference Agent**:
+The first-party Pi-based Agent built as the Agent Construction capstone and considered for promotion into Pi Workflow. It demonstrates a bounded single-agent design and may invoke an optional isolated subagent when evidence justifies delegation.
+_Avoid_: Pi fork, universal agent, autonomous swarm
+
+**Subagent**:
+An isolated, least-privileged Pi-based Agent delegated one bounded task through an explicit context and result handoff. It is optional and must demonstrate value over single-agent execution.
+_Avoid_: Default worker, unrestricted child process, agent swarm
+
 **Contributor**:
 The mastery level concerned with understanding, debugging, and changing Pi's internal architecture and source code.
 
@@ -65,7 +81,7 @@ OpenAI Codex, the provider integration used for hands-on study, daily operation,
 _Avoid_: Every supported provider, provider-agnostic workflow
 
 **Official Corpus**:
-The versioned Pi site, repository documentation, referenced examples, relevant changelog, source code, and tests required by the four Mastery Levels.
+The versioned Pi site, repository documentation, referenced examples, relevant changelog, source code, and tests required by the five Mastery Levels.
 _Avoid_: Entire Pi ecosystem, community content
 
 **Validation Evidence**:

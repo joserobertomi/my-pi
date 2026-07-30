@@ -2,10 +2,11 @@
 
 ## Vision
 
-Build a public, solo-maintained Pi Workbench that serves two outcomes:
+Build a public, solo-maintained Pi Workbench that serves three outcomes:
 
 1. Develop evidence-based mastery of the Pi Coding Agent published at [pi.dev](https://pi.dev/), from daily operation through contribution-level internals.
-2. Produce **Pi Workflow**, a public, reproducible, Pi-first engineering distribution optimized for the maintainer's daily work and suitable for installation on a clean supported Linux environment.
+2. Demonstrate Agent Construction by producing a tested, bounded Reference Agent and an isolated subagent delegation flow with the official Pi SDK.
+3. Produce **Pi Workflow**, a public, reproducible, Pi-first engineering distribution optimized for the maintainer's daily work and suitable for installation on a clean supported Linux environment.
 
 The Workbench is the factory: knowledge, experiments, decisions, and candidates. Pi Workflow is the product: a curated engineering kit composed of promoted first-party resources and pinned external dependencies.
 
@@ -26,6 +27,7 @@ The planned distribution will:
 - use OpenAI Codex as its primary provider;
 - cover the complete Engineering Cycle with validated workflows;
 - expose automatic skill selection and a small explicit Workflow Router;
+- include a promoted Reference Agent and add bounded subagent delegation only when comparative evidence justifies it;
 - combine first-party resources with transparent Curated Dependencies;
 - preserve provenance, attribution, licenses, and pinned versions;
 - ship only promoted resources;
@@ -62,6 +64,7 @@ The repository as a whole. It owns:
 The installable engineering distribution. It owns:
 
 - promoted first-party skills, prompts, themes, and extensions;
+- the Reference Agent and any promoted subagent delegation flow;
 - the Workflow Router;
 - the intended `settings.json` and `keybindings.json` state;
 - a transparent composition of pinned external Pi packages and tools;
@@ -77,6 +80,7 @@ Pi Workflow begins from the Workflow Baseline: stock Pi, OpenAI Codex, official 
 - **Operator** — operate Pi's interactive workflow, models, tools, sessions, context, and settings.
 - **Customizer** — adapt Pi through context files, prompts, skills, themes, extensions, and packages.
 - **Integrator** — use JSON mode, the SDK, RPC, and provider-facing interfaces.
+- **Agent Builder** — design, implement, constrain, observe, test, and justify Pi-based agents and bounded delegation.
 - **Contributor** — navigate, diagnose, test, and change Pi's internal architecture and source.
 
 ### Engineering Cycle coverage
@@ -112,6 +116,8 @@ Pi Workflow v1 must provide at least one validated path through each area:
 - Shipping a global `AGENTS.md` before a universal need is demonstrated.
 - Vendoring the complete Pi documentation or source tree.
 - Building a cross-agent distribution. Agent Skills compatibility is welcome when it does not weaken the Pi-first experience.
+- Building a general-purpose multi-agent framework, agent swarm, or autonomous hierarchy. The v1 subagent path exists to teach and validate bounded delegation, not to make delegation the default.
+- Calling a prompt, skill, extension, or workflow an agent unless it owns a model session, prompt, tool set, state, and execution lifecycle.
 - Shipping personal productivity, team-management, or unrelated SaaS workflows as part of the initial Engineering Cycle.
 - Automatically admitting or updating third-party resources.
 - Treating reading completion as mastery.
@@ -144,6 +150,16 @@ Workbench conventions must never be presented as official Pi rules. Source Diver
 ### Active learning
 
 The assistant structures research, questions, and labs; the learner performs essential experiments, explains the result, and demonstrates retention. Delegated documentation production alone cannot satisfy a mastery gate.
+
+### Explicit agent boundaries
+
+- Treat Agent Construction as a design discipline, not as a synonym for prompt authoring.
+- Start with one agent and add delegation only when isolation, context specialization, parallelism, or independent verification provides measured value.
+- Give every agent a named contract: purpose, inputs, outputs, tools, state, authority, termination conditions, failure behavior, and observability.
+- Prefer a skill or prompt when the host Pi session can perform the work without a separately owned lifecycle.
+- Prefer an extension when Pi's existing session needs runtime behavior, tools, events, or UI.
+- Prefer the SDK when the application must own the agent session, runtime, state, tools, or orchestration.
+- Keep subagents isolated, least-privileged, cancellable, and explicit about handoff context.
 
 ### Evidence before promotion
 
@@ -421,10 +437,38 @@ This path is a Workbench recommendation derived from the official documentation 
 
 - complete a small JSON-mode lab;
 - implement a minimal protocol-correct RPC client;
-- build the primary capstone with the SDK and OpenAI Codex;
+- build a small single-session SDK integration with OpenAI Codex;
 - explain when each interface is appropriate.
 
-### Module 11 — Models, Providers, and OpenAI Codex Internals
+### Module 11 — Agent Construction
+
+**Official material:** SDK, extensions, skills, session format, security guidance, event types, tool APIs, and the official subagent and SDK examples.
+
+**Learn:**
+
+1. define an agent contract covering purpose, inputs, outputs, prompt, tools, state, authority, termination, and failure behavior;
+2. build a single agent that owns its model session, prompt, bounded tools, and state with the official Pi SDK;
+3. decide explicitly when a requirement belongs in a prompt, skill, extension, external CLI, SDK agent, or subagent;
+4. create one isolated, least-privileged subagent and pass only the context required for its task;
+5. implement structured handoff and result integration between the Reference Agent and the subagent;
+6. observe lifecycle events, model and tool usage, token consumption, nested usage, errors, retries, and cancellation;
+7. test agent behavior deterministically with in-memory settings, synthetic events, fixtures, fake tools, and controlled model responses where applicable;
+8. compare the delegated design with a single-agent implementation and reject delegation when its measured value does not justify its complexity.
+
+**Produce:**
+
+- a first-party Reference Agent with a documented contract;
+- one bounded subagent delegation flow;
+- a mechanism decision record explaining why each responsibility uses its selected Pi surface;
+- deterministic conformance tests for authority boundaries, handoff, cancellation, failures, and state reconstruction;
+- an evaluation comparing single-agent and delegated execution on representative tasks;
+- activation, diagnosis, limitation, and removal documentation.
+
+**Gate — Agent Builder Mastery Demonstration:** independently implement and explain the Reference Agent, complete a representative task both with and without delegation, demonstrate least-privilege isolation and cancellation, diagnose an injected agent or handoff failure, and justify from evidence whether the subagent path should be promoted.
+
+The Reference Agent and delegation flow remain Workflow Candidates until this gate and the normal promotion lifecycle pass. Agent Construction does not make multi-agent execution the default Pi Workflow behavior.
+
+### Module 12 — Models, Providers, and OpenAI Codex Internals
 
 **Official material:** providers, models, custom providers, llama.cpp, extension provider hooks, and provider-related source and tests.
 
@@ -439,7 +483,7 @@ This path is a Workbench recommendation derived from the official documentation 
 
 **Gate:** trace an OpenAI Codex request and response across the relevant Pi layers and validate structural knowledge of custom providers.
 
-### Module 12 — Contributor Architecture
+### Module 13 — Contributor Architecture
 
 **Official material:** development guide, monorepo source, tests, architecture-relevant changelog entries, and official contributor guidance.
 
@@ -454,7 +498,7 @@ This path is a Workbench recommendation derived from the official documentation 
 
 **Gate — Contributor Mastery Demonstration:** trace a user-visible behavior through the modules, make an upstream-quality change, and validate it with tests. Opening or merging an upstream contribution is optional.
 
-### Module 13 — Engineering System Design
+### Module 14 — Engineering System Design
 
 **Inputs:** Mastery evidence, observed daily friction, current imported engineering skills, the Pi package ecosystem, and high-trust software-engineering sources.
 
@@ -470,7 +514,7 @@ This path is a Workbench recommendation derived from the official documentation 
 
 **Gate:** every Engineering Cycle area has at least one coherent validated flow, and the complete set can be navigated without contradictory instructions.
 
-### Module 14 — Pi Workflow Productization
+### Module 15 — Pi Workflow Productization
 
 **Produce:**
 
@@ -478,6 +522,7 @@ This path is a Workbench recommendation derived from the official documentation 
 - Workflow CLI with `plan`, `apply`, `doctor`, and `rollback`;
 - full settings and keybindings desired state;
 - promoted first-party resources;
+- the promoted Reference Agent and any evidence-backed subagent delegation path;
 - pinned external package composition;
 - provenance, attribution, and license manifest;
 - offline CI and clean-environment tests;
@@ -485,7 +530,7 @@ This path is a Workbench recommendation derived from the official documentation 
 - npm release automation and catalog metadata;
 - compatibility matrix.
 
-**Gate — Pi Workbench Mastery Demonstration:** install Pi Workflow from scratch on every claimed Linux environment, authenticate through native Pi, complete an end-to-end Engineering Cycle scenario, diagnose an injected failure, roll back safely, and explain the major design decisions.
+**Gate — Pi Workbench Mastery Demonstration:** install Pi Workflow from scratch on every claimed Linux environment, authenticate through native Pi, run the Reference Agent through an end-to-end Engineering Cycle scenario, diagnose an injected workflow or agent failure, demonstrate the subagent promote-or-reject decision, roll back safely, and explain the major design decisions.
 
 ## Engineering Workflow Lifecycle
 
@@ -527,6 +572,7 @@ my-pi/
 │   └── pi-workflow/
 │       ├── package.json
 │       ├── config/
+│       ├── agents/
 │       ├── extensions/
 │       ├── skills/
 │       ├── prompts/
@@ -571,15 +617,18 @@ Milestones are gates, not dates.
 | **M4 — Extension Author** | Tested runtime and TUI customization | Narrow extension and TUI labs pass |
 | **M5 — Customizer** | Coherent installable package | Customizer Mastery Demonstration passes |
 | **M6 — Integrator** | Correct JSON, SDK, and RPC usage | Integrator Mastery Demonstration passes |
-| **M7 — Contributor** | Architecture-level navigation and change | Contributor Mastery Demonstration passes |
-| **M8 — Engineering System Alpha** | Complete Engineering Cycle coverage | Router and all cycle flows work together |
-| **M9 — Pi Workflow v1** | Public, reproducible engineering distribution | Clean install, end-to-end capstone, doctor, rollback, docs, and release gates pass |
+| **M7 — Agent Builder** | Tested Reference Agent and justified bounded delegation | Agent Builder Mastery Demonstration passes |
+| **M8 — Contributor** | Architecture-level navigation and change | Contributor Mastery Demonstration passes |
+| **M9 — Engineering System Alpha** | Complete Engineering Cycle coverage | Router and all cycle flows work together |
+| **M10 — Pi Workflow v1** | Public, reproducible engineering distribution | Clean install, Reference Agent, end-to-end capstone, doctor, rollback, docs, and release gates pass |
 
 ## Definition of Pi Workflow v1 Complete
 
 Pi Workflow v1 is complete when:
 
-- all four Mastery Demonstrations pass;
+- all five Mastery Demonstrations pass;
+- the Reference Agent has a documented contract and deterministic tests for its authority, state, lifecycle, cancellation, and failure behavior;
+- the bounded subagent path has explicit context handoff, least-privilege isolation, observability, and a documented promote-or-reject decision based on comparison with single-agent execution;
 - every Official Corpus page is covered or explicitly environment-limited/not applicable;
 - important behavioral claims have Validation Evidence;
 - every Engineering Cycle area has a validated workflow;
