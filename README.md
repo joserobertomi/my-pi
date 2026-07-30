@@ -1,24 +1,31 @@
 # Pi Workbench
 
-A public, Pi-first workspace for mastering the [Pi Coding Agent](https://pi.dev/) and building a complete, reproducible engineering workflow on top of it.
+A public, Pi-first workspace for mastering the [Pi Coding Agent](https://pi.dev/), constructing tested Pi-based Agents, and building a complete, reproducible engineering workflow on top of it.
 
 > [!IMPORTANT]
 > This project is in its foundation stage. **Pi Workflow is not published or installable yet.** The intended commands and package names documented below describe the target experience, not the current release.
 
 ## What This Project Builds
 
-Pi Workbench has two connected outcomes.
+Pi Workbench has three connected outcomes.
 
 ### Knowledge Base
 
-An evidence-based understanding of Pi, covering four mastery levels:
+An evidence-based understanding of Pi, covering five mastery levels:
 
 - **Operator** — interactive usage, models, tools, settings, context, and sessions.
 - **Customizer** — prompts, skills, themes, extensions, and packages.
 - **Integrator** — JSON mode, SDK, RPC, and provider interfaces.
+- **Agent Builder** — design, implementation, authority boundaries, observability, testing, and justified delegation for Pi-based Agents.
 - **Contributor** — Pi's internal architecture, source, tests, and upstream-quality changes.
 
 The Knowledge Base is built from versioned official documentation, source traces, experiments, and practical demonstrations—not copied documentation or passive summaries.
+
+### Agent Construction
+
+A first-party **Reference Agent** built with the official Pi SDK demonstrates that the learner can own and explain an agent's model session, prompt, tools, state, authority boundary, execution lifecycle, failures, and cancellation.
+
+The Agent Construction track also builds one isolated, least-privileged subagent delegation flow and compares it with single-agent execution. Delegation is promoted only when evidence justifies its additional complexity; Pi Workflow does not default to a multi-agent architecture.
 
 ### Pi Workflow
 
@@ -29,6 +36,7 @@ A public, Linux-first engineering distribution combining:
 - first-party engineering skills and workflows;
 - carefully audited external workflows and tools;
 - prompt templates, themes, and justified extensions;
+- the promoted Reference Agent and any evidence-backed subagent delegation path;
 - managed Pi settings and keybindings;
 - installation, diagnosis, and rollback tooling.
 
@@ -62,7 +70,7 @@ Pi Workflow v1 aims to provide at least one validated workflow for every major s
 
 ### Pi-first
 
-The project is optimized for Pi. Agent Skills compatibility is welcome when it does not weaken the native Pi experience.
+The project is optimized for Pi and is not intended to become a cross-harness distribution. Compatibility with shared Agent Skills and resources from other harnesses is welcome when it does not weaken the native Pi experience.
 
 ### Minimal by default
 
@@ -74,7 +82,7 @@ The project distinguishes official Pi behavior from observations, source-derived
 
 ### Evidence before promotion
 
-A workflow or tool must be tested, documented, dogfooded, and validated in a clean supported environment before it enters the distributed package.
+A workflow, agent, resource, or tool must be tested, documented, dogfooded, and validated in a clean supported environment before it enters the distributed package.
 
 ### Transparent curation
 
@@ -131,6 +139,7 @@ my-pi/
 ├── packages/
 │   └── pi-workflow/
 │       ├── config/
+│       ├── agents/
 │       ├── extensions/
 │       ├── skills/
 │       ├── prompts/

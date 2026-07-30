@@ -115,7 +115,7 @@ Pi Workflow v1 must provide at least one validated path through each area:
 - Replacing the default system prompt without evidence.
 - Shipping a global `AGENTS.md` before a universal need is demonstrated.
 - Vendoring the complete Pi documentation or source tree.
-- Building a cross-agent distribution. Agent Skills compatibility is welcome when it does not weaken the Pi-first experience.
+- Building a cross-harness distribution. Compatibility with shared Agent Skills and resources from other harnesses is welcome when it does not weaken the Pi-first experience.
 - Building a general-purpose multi-agent framework, agent swarm, or autonomous hierarchy. The v1 subagent path exists to teach and validate bounded delegation, not to make delegation the default.
 - Calling a prompt, skill, extension, or workflow an agent unless it owns a model session, prompt, tool set, state, and execution lifecycle.
 - Shipping personal productivity, team-management, or unrelated SaaS workflows as part of the initial Engineering Cycle.

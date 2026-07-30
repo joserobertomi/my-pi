@@ -18,11 +18,15 @@ _Avoid_: Documentation copy, documentation summary
 
 **Pi Workflow**:
 The public, reproducible, Pi-first engineering distribution that combines intentional Pi resources, managed configuration, and the maintainer's validated engineering workflows. It is Linux-first, preserves Pi defaults where possible, and remains minimal by default by admitting capabilities only when evidence justifies them.
-_Avoid_: Personal Preset, dotfiles, configuration dump, private configuration backup, cross-agent skills collection, maximal agent distribution
+_Avoid_: Personal Preset, dotfiles, configuration dump, private configuration backup, cross-harness skills collection, maximal agent distribution
 
 **Workflow CLI**:
 The single installation and management entrypoint that plans, applies, diagnoses, and rolls back the complete Pi Workflow composition. It owns Pi settings, keybindings, and Workflow resources while preserving credentials, trust decisions, sessions, caches, and non-Pi system configuration.
 _Avoid_: Installer script, dotfile copier, system provisioner
+
+**Cross-harness Distribution**:
+A product designed to provide equivalent workflows, agents, configuration, and installation behavior across multiple coding-agent harnesses. Pi Workflow does not pursue this; portable Agent Skills compatibility is allowed when it preserves the Pi-first product.
+_Avoid_: Pi-based Agent, subagent delegation, portable skill, external resource compatibility
 
 ## Mastery Levels
 
