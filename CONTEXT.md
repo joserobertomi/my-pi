@@ -17,7 +17,7 @@ Validated understanding of Pi captured through explanations, experiments, and ev
 _Avoid_: Documentation copy, documentation summary
 
 **Pi Workflow**:
-The public, reproducible, Pi-first engineering distribution that combines intentional Pi resources, managed configuration, and the maintainer's validated engineering workflows. It is Linux-first, preserves Pi defaults where possible, and remains minimal by default by admitting capabilities only when evidence justifies them.
+The public, reproducible, Pi-first engineering distribution that combines intentional Pi resources, managed configuration, validated engineering workflows, the FastAPI Policy, and promoted Pi-based Agents. It is Linux-first, preserves Pi defaults where possible, and remains minimal by default by admitting capabilities only when evidence justifies them.
 _Avoid_: Personal Preset, dotfiles, configuration dump, private configuration backup, cross-harness skills collection, maximal agent distribution
 
 **Workflow CLI**:
@@ -48,12 +48,24 @@ An executable composition that owns a model session, prompt, tool set, state, au
 _Avoid_: Prompt, skill, extension, workflow, generic agent label
 
 **Reference Agent**:
-The first-party Pi-based Agent built as the Agent Construction capstone and considered for promotion into Pi Workflow. It demonstrates a bounded single-agent design and may invoke an optional isolated subagent when evidence justifies delegation.
-_Avoid_: Pi fork, universal agent, autonomous swarm
+The role of the first-party Pi-based Agent built as the Agent Construction capstone and considered for promotion into Pi Workflow. The FastAPI Change Agent fulfills this role in the initial roadmap.
+_Avoid_: Separate generic agent, Pi fork, universal agent, autonomous swarm
+
+**FastAPI Policy**:
+The versioned, provenance-labeled catalog of FastAPI-specific rules and profiles used by skills and agents. It owns domain guidance such as compatibility, async behavior, validation, security, persistence, migrations, testing, and quality; generic Engineering Skills continue to own processes such as TDD, debugging, review, and handoff.
+_Avoid_: FastAPI workflow collection, generic engineering process, unversioned best-practices prompt
+
+**FastAPI Change Agent**:
+The first Reference Agent: a bounded Pi-based Agent that implements and validates changes in existing FastAPI projects by composing applicable Engineering Skills with the FastAPI Policy.
+_Avoid_: Generic backend agent, project generator, deployment agent, universal FastAPI architect
 
 **Subagent**:
 An isolated, least-privileged Pi-based Agent delegated one bounded task through an explicit context and result handoff. It is optional and must demonstrate value over single-agent execution.
 _Avoid_: Default worker, unrestricted child process, agent swarm
+
+**FastAPI Conformance Agent**:
+The optional, independent Subagent that checks a FastAPI change against its task contract, validation evidence, and applicable FastAPI Policy rules. It begins with lower authority than the FastAPI Change Agent and is promoted only when comparative evidence justifies delegation.
+_Avoid_: Second implementer, mandatory reviewer, unrestricted fixer, default delegation
 
 **Contributor**:
 The mastery level concerned with understanding, debugging, and changing Pi's internal architecture and source code.
