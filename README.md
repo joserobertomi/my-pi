@@ -23,9 +23,9 @@ The Knowledge Base is built from versioned official documentation, source traces
 
 ### Agent Construction
 
-A first-party **Reference Agent** built with the official Pi SDK demonstrates that the learner can own and explain an agent's model session, prompt, tools, state, authority boundary, execution lifecycle, failures, and cancellation.
+The first Reference Agent is the **FastAPI Change Agent**, a first-party agent built with the official Pi SDK. It demonstrates that the learner can own and explain an agent's model session, prompt, tools, state, authority boundary, execution lifecycle, failures, and cancellation while implementing bounded changes in FastAPI projects.
 
-The Agent Construction track also builds one isolated, least-privileged subagent delegation flow and compares it with single-agent execution. Delegation is promoted only when evidence justifies its additional complexity; Pi Workflow does not default to a multi-agent architecture.
+The **FastAPI Conformance Agent** is its isolated, least-privileged, initially read-only subagent. It independently checks the task contract, diff, tests, OpenAPI behavior, and applicable FastAPI Policy rules. Delegation is promoted only when comparative evidence justifies its additional complexity; Pi Workflow does not default to a multi-agent architecture.
 
 ### Pi Workflow
 
@@ -36,7 +36,8 @@ A public, Linux-first engineering distribution combining:
 - first-party engineering skills and workflows;
 - carefully audited external workflows and tools;
 - prompt templates, themes, and justified extensions;
-- the promoted Reference Agent and any evidence-backed subagent delegation path;
+- a versioned, provenance-labeled FastAPI Policy;
+- the promoted FastAPI Change Agent and any evidence-backed FastAPI Conformance Agent delegation path;
 - managed Pi settings and keybindings;
 - installation, diagnosis, and rollback tooling.
 
@@ -48,6 +49,19 @@ pi
 ```
 
 The final package is intended to qualify for the [Pi package catalog](https://pi.dev/packages).
+
+## Layered Capability Progression
+
+The agent system grows from the workflow instead of replacing it:
+
+1. **Stock Pi** establishes the behavioral and cost baseline.
+2. **Pi-first Engineering Skills** provide progressively disclosed workflows for TDD, debugging, review, handoff, and the rest of the Engineering Cycle.
+3. **FastAPI Policy** contributes versioned domain rules for compatibility, architecture, async behavior, validation, security, persistence, migrations, testing, and quality.
+4. **FastAPI Change Agent** reuses the skills and policy while owning a bounded SDK session and execution lifecycle.
+5. **FastAPI Conformance Agent** adds optional independent verification with lower authority.
+6. **Comparative promotion** measures whether each layer improves quality enough to justify its context, cost, complexity, and privileges.
+
+Generic skills own engineering processes; the FastAPI Policy owns domain rules. The project does not duplicate generic workflows as `fastapi-tdd`, `fastapi-debug`, or `fastapi-handoff`. Representative tasks compare stock Pi, skill-augmented Pi, the FastAPI Change Agent, and delegated conformance before promotion.
 
 ## Engineering Cycle
 
@@ -140,6 +154,7 @@ my-pi/
 │   └── pi-workflow/
 │       ├── config/
 │       ├── agents/
+│       ├── policies/
 │       ├── extensions/
 │       ├── skills/
 │       ├── prompts/

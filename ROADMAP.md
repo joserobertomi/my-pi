@@ -5,7 +5,7 @@
 Build a public, solo-maintained Pi Workbench that serves three outcomes:
 
 1. Develop evidence-based mastery of the Pi Coding Agent published at [pi.dev](https://pi.dev/), from daily operation through contribution-level internals.
-2. Demonstrate Agent Construction by producing a tested, bounded Reference Agent and an isolated subagent delegation flow with the official Pi SDK.
+2. Demonstrate Agent Construction by progressing from Pi-first Engineering Skills to a versioned FastAPI Policy, then producing the tested, bounded **FastAPI Change Agent** as the Reference Agent and an isolated **FastAPI Conformance Agent** delegation flow with the official Pi SDK.
 3. Produce **Pi Workflow**, a public, reproducible, Pi-first engineering distribution optimized for the maintainer's daily work and suitable for installation on a clean supported Linux environment.
 
 The Workbench is the factory: knowledge, experiments, decisions, and candidates. Pi Workflow is the product: a curated engineering kit composed of promoted first-party resources and pinned external dependencies.
@@ -27,7 +27,7 @@ The planned distribution will:
 - use OpenAI Codex as its primary provider;
 - cover the complete Engineering Cycle with validated workflows;
 - expose automatic skill selection and a small explicit Workflow Router;
-- include a promoted Reference Agent and add bounded subagent delegation only when comparative evidence justifies it;
+- include the promoted FastAPI Change Agent as its Reference Agent and add the FastAPI Conformance Agent only when comparative evidence justifies delegation;
 - combine first-party resources with transparent Curated Dependencies;
 - preserve provenance, attribution, licenses, and pinned versions;
 - ship only promoted resources;
@@ -64,7 +64,7 @@ The repository as a whole. It owns:
 The installable engineering distribution. It owns:
 
 - promoted first-party skills, prompts, themes, and extensions;
-- the Reference Agent and any promoted subagent delegation flow;
+- the FastAPI Change Agent as the Reference Agent and any promoted FastAPI Conformance Agent delegation flow;
 - the Workflow Router;
 - the intended `settings.json` and `keybindings.json` state;
 - a transparent composition of pinned external Pi packages and tools;
@@ -160,6 +160,21 @@ The assistant structures research, questions, and labs; the learner performs ess
 - Prefer an extension when Pi's existing session needs runtime behavior, tools, events, or UI.
 - Prefer the SDK when the application must own the agent session, runtime, state, tools, or orchestration.
 - Keep subagents isolated, least-privileged, cancellable, and explicit about handoff context.
+
+### Layered capability progression
+
+Agent Construction builds on the Workflow rather than competing with it. Each layer must be useful independently and must provide the control state for evaluating the next layer:
+
+1. **Stock Pi** — official defaults establish the behavioral and cost baseline.
+2. **Pi-first Engineering Skills** — first-party, progressively disclosed workflows cover the Engineering Cycle in the native interactive session. They may adopt proven skill-design principles from external work, but their instructions, evidence, interfaces, and maintenance remain first-party.
+3. **FastAPI Policy** — a versioned, provenance-labeled rule catalog contributes FastAPI-specific compatibility, architecture, async, validation, security, persistence, migration, testing, and quality guidance without duplicating generic Engineering Skills.
+4. **FastAPI Change Agent** — the first Reference Agent uses the official Pi SDK to own a bounded session, prompt, tools, state, authority, and lifecycle while reusing the Engineering Skills and applicable FastAPI Policy profiles.
+5. **FastAPI Conformance Agent** — an isolated, least-privileged, initially read-only subagent independently checks the task contract, diff, tests, OpenAPI behavior, and applicable policy rules. It is optional until evidence shows value over review by the FastAPI Change Agent alone.
+6. **Comparative promotion** — representative FastAPI tasks compare stock Pi, skill-augmented Pi, the FastAPI Change Agent, and delegated conformance. Quality, false positives, out-of-scope changes, tests, tokens, cost, duration, intervention, and failure recovery determine whether each added layer is promoted.
+
+Generic skills own processes such as TDD, debugging, review, and handoff. The FastAPI Policy owns domain rules. FastAPI-specific skills or agents compose those sources rather than creating duplicate `fastapi-tdd`, `fastapi-debug`, or `fastapi-handoff` implementations.
+
+This is outcome ordering, not a requirement to finish the complete Engineering System before studying agents. Generic Engineering Skill candidates begin in Modules 5–9 and a validated minimum set needed by the FastAPI tasks must exist before Module 11. Module 14 later completes and reconciles the full Engineering Cycle composition.
 
 ### Evidence before promotion
 
@@ -440,33 +455,35 @@ This path is a Workbench recommendation derived from the official documentation 
 - build a small single-session SDK integration with OpenAI Codex;
 - explain when each interface is appropriate.
 
-### Module 11 — Agent Construction
+### Module 11 — Agent Construction through FastAPI
 
-**Official material:** SDK, extensions, skills, session format, security guidance, event types, tool APIs, and the official subagent and SDK examples.
+**Official material:** SDK, extensions, skills, session format, security guidance, event types, tool APIs, and the official subagent and SDK examples. FastAPI material must come from version-matched primary documentation and source for the supported policy baseline.
 
 **Learn:**
 
 1. define an agent contract covering purpose, inputs, outputs, prompt, tools, state, authority, termination, and failure behavior;
-2. build a single agent that owns its model session, prompt, bounded tools, and state with the official Pi SDK;
-3. decide explicitly when a requirement belongs in a prompt, skill, extension, external CLI, SDK agent, or subagent;
-4. create one isolated, least-privileged subagent and pass only the context required for its task;
-5. implement structured handoff and result integration between the Reference Agent and the subagent;
-6. observe lifecycle events, model and tool usage, token consumption, nested usage, errors, retries, and cancellation;
-7. test agent behavior deterministically with in-memory settings, synthetic events, fixtures, fake tools, and controlled model responses where applicable;
-8. compare the delegated design with a single-agent implementation and reject delegation when its measured value does not justify its complexity.
+2. turn the validated FastAPI guidance into a versioned policy whose rules declare applicability, severity, provenance, validation, and exceptions;
+3. build the FastAPI Change Agent so it owns its model session, prompt, bounded tools, and state with the official Pi SDK while reusing generic Engineering Skills and applicable FastAPI Policy profiles;
+4. decide explicitly when a requirement belongs in a prompt, skill, policy rule, extension, external CLI, SDK agent, or subagent;
+5. create the isolated, least-privileged, initially read-only FastAPI Conformance Agent and pass only the task contract, diff, relevant files, test evidence, and applicable policy context;
+6. implement structured handoff and finding integration between the FastAPI Change Agent and FastAPI Conformance Agent;
+7. observe lifecycle events, model and tool usage, token consumption, nested usage, errors, retries, and cancellation;
+8. test agent behavior deterministically with in-memory settings, synthetic events, FastAPI fixtures, seeded policy violations, fake tools, and controlled model responses where applicable;
+9. compare stock Pi, skill-augmented Pi, the FastAPI Change Agent, and delegated conformance, rejecting any added layer whose measured value does not justify its complexity.
 
 **Produce:**
 
-- a first-party Reference Agent with a documented contract;
-- one bounded subagent delegation flow;
-- a mechanism decision record explaining why each responsibility uses its selected Pi surface;
-- deterministic conformance tests for authority boundaries, handoff, cancellation, failures, and state reconstruction;
-- an evaluation comparing single-agent and delegated execution on representative tasks;
+- a first-party FastAPI Policy with versioned, provenance-labeled rules and focused profiles;
+- the FastAPI Change Agent as the first Reference Agent, with a documented contract;
+- the FastAPI Conformance Agent as one bounded, initially read-only subagent delegation flow;
+- a mechanism decision record explaining why each responsibility belongs to a generic skill, policy rule, extension, external CLI, agent, or subagent;
+- deterministic conformance tests for policy selection, authority boundaries, handoff, cancellation, failures, and state reconstruction;
+- an evaluation comparing stock Pi, skill-augmented Pi, single-agent execution, and delegated conformance on representative FastAPI tasks;
 - activation, diagnosis, limitation, and removal documentation.
 
-**Gate — Agent Builder Mastery Demonstration:** independently implement and explain the Reference Agent, complete a representative task both with and without delegation, demonstrate least-privilege isolation and cancellation, diagnose an injected agent or handoff failure, and justify from evidence whether the subagent path should be promoted.
+**Gate — Agent Builder Mastery Demonstration:** independently implement and explain the FastAPI Change Agent, complete the same representative FastAPI task with skill-augmented Pi, the single agent, and delegated conformance, demonstrate least-privilege isolation and cancellation, diagnose an injected policy, agent, or handoff failure, and justify from comparative evidence which layers should be promoted.
 
-The Reference Agent and delegation flow remain Workflow Candidates until this gate and the normal promotion lifecycle pass. Agent Construction does not make multi-agent execution the default Pi Workflow behavior.
+The FastAPI Policy, FastAPI Change Agent, and FastAPI Conformance Agent remain separate Workflow Candidates until this gate and the normal promotion lifecycle pass. The Change Agent may be promoted without the Conformance Agent. Agent Construction does not make multi-agent execution the default Pi Workflow behavior.
 
 ### Module 12 — Models, Providers, and OpenAI Codex Internals
 
@@ -522,7 +539,7 @@ The Reference Agent and delegation flow remain Workflow Candidates until this ga
 - Workflow CLI with `plan`, `apply`, `doctor`, and `rollback`;
 - full settings and keybindings desired state;
 - promoted first-party resources;
-- the promoted Reference Agent and any evidence-backed subagent delegation path;
+- the promoted FastAPI Change Agent and any evidence-backed FastAPI Conformance Agent delegation path;
 - pinned external package composition;
 - provenance, attribution, and license manifest;
 - offline CI and clean-environment tests;
@@ -530,7 +547,7 @@ The Reference Agent and delegation flow remain Workflow Candidates until this ga
 - npm release automation and catalog metadata;
 - compatibility matrix.
 
-**Gate — Pi Workbench Mastery Demonstration:** install Pi Workflow from scratch on every claimed Linux environment, authenticate through native Pi, run the Reference Agent through an end-to-end Engineering Cycle scenario, diagnose an injected workflow or agent failure, demonstrate the subagent promote-or-reject decision, roll back safely, and explain the major design decisions.
+**Gate — Pi Workbench Mastery Demonstration:** install Pi Workflow from scratch on every claimed Linux environment, authenticate through native Pi, run the FastAPI Change Agent through an end-to-end Engineering Cycle scenario, diagnose an injected workflow, policy, or agent failure, demonstrate the FastAPI Conformance Agent promote-or-reject decision, roll back safely, and explain the major design decisions.
 
 ## Engineering Workflow Lifecycle
 
@@ -573,6 +590,7 @@ my-pi/
 │       ├── package.json
 │       ├── config/
 │       ├── agents/
+│       ├── policies/
 │       ├── extensions/
 │       ├── skills/
 │       ├── prompts/
@@ -617,18 +635,19 @@ Milestones are gates, not dates.
 | **M4 — Extension Author** | Tested runtime and TUI customization | Narrow extension and TUI labs pass |
 | **M5 — Customizer** | Coherent installable package | Customizer Mastery Demonstration passes |
 | **M6 — Integrator** | Correct JSON, SDK, and RPC usage | Integrator Mastery Demonstration passes |
-| **M7 — Agent Builder** | Tested Reference Agent and justified bounded delegation | Agent Builder Mastery Demonstration passes |
+| **M7 — Agent Builder** | Tested FastAPI Change Agent and justified conformance delegation | Agent Builder Mastery Demonstration passes |
 | **M8 — Contributor** | Architecture-level navigation and change | Contributor Mastery Demonstration passes |
 | **M9 — Engineering System Alpha** | Complete Engineering Cycle coverage | Router and all cycle flows work together |
-| **M10 — Pi Workflow v1** | Public, reproducible engineering distribution | Clean install, Reference Agent, end-to-end capstone, doctor, rollback, docs, and release gates pass |
+| **M10 — Pi Workflow v1** | Public, reproducible engineering distribution | Clean install, FastAPI Change Agent, end-to-end capstone, doctor, rollback, docs, and release gates pass |
 
 ## Definition of Pi Workflow v1 Complete
 
 Pi Workflow v1 is complete when:
 
 - all five Mastery Demonstrations pass;
-- the Reference Agent has a documented contract and deterministic tests for its authority, state, lifecycle, cancellation, and failure behavior;
-- the bounded subagent path has explicit context handoff, least-privilege isolation, observability, and a documented promote-or-reject decision based on comparison with single-agent execution;
+- the FastAPI Policy is versioned, provenance-labeled, tested for rule selection, and does not duplicate generic Engineering Skills;
+- the FastAPI Change Agent has a documented contract and deterministic tests for its authority, state, lifecycle, cancellation, and failure behavior;
+- the FastAPI Conformance Agent path has explicit context handoff, least-privilege isolation, observability, and a documented promote-or-reject decision based on comparison with skill-augmented Pi and single-agent execution;
 - every Official Corpus page is covered or explicitly environment-limited/not applicable;
 - important behavioral claims have Validation Evidence;
 - every Engineering Cycle area has a validated workflow;
